@@ -1,0 +1,181 @@
+/* =========================================
+   LEFT PROMO
+========================================= */
+.promo-tall {
+  background: #f5f5f5;
+  border-radius: 10px;
+  // min-height: 360px;
+  min-height: 520px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.promo-tall h5 {
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   SLICK CAROUSEL CONTAINER
+========================================= */
+
+.promo-slick {
+  background: #f7f7f7;
+  border-radius: 10px;
+  padding: 24px;
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-slick .slick-slider {
+  position: relative !important;
+}
+
+/* Slide wrapper */
+.slick-slide-item {
+  height: 360px;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* Layout fix */
+.carousel-slide {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  border: none !important;
+  padding-top: 15px;
+}
+
+/* TEXT AREA FIX (prevent vertical line) */
+.slide-content {
+  width: 40% !important;
+  padding-top: 4%;
+  border: none !important;
+}
+
+/* IMAGE */
+.slide-img {
+  width: 55% !important;
+  height: 310px !important;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* HEADING */
+.display-6 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   DEFAULT SLICK ARROWS (TOP RIGHT)
+========================================= */
+
+.slick-prev,
+.slick-next {
+  position: absolute !important;
+  top: 10px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50%;
+  z-index: 100 !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}
+
+button.slick-prev.slick-arrow {
+  right: 55px !important;
+  left: auto !important;
+  padding-top: 10px !important;
+
+}
+
+button.slick-next.slick-arrow {
+  right: 15px !important;
+  left: auto !important;
+  padding-top: 10px !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-size: 22px !important;
+  color: black !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   DOTS
+========================================= */
+.slick-dots {
+  bottom: 5px !important;
+}
+
+.slick-dots li button:before {
+  font-size: 10px !important;
+  opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+  opacity: 1 !important;
+  color: #4cd137 !important;
+}
+
+/* =========================================
+   RIGHT PROMO FIXED HEIGHT (IMPORTANT)
+========================================= */
+
+.right-promos {
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.right-promos .promo-card {
+  flex: 1;
+  background: #f5f5f5;
+  border-radius: 10px;
+  min-height: 0 !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+/* =========================================
+   BOTTOM SMALL CARDS
+========================================= */
+.small-card {
+  background: #f5f5f5;
+  border-radius: 8px;
+  height: 120px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.bottom-slick .slick-prev,
+.bottom-slick .slick-next {
+  display: none !important;
+}
+
+/* =========================================
+   BUTTON COLOR
+========================================= */
+.btn-success {
+  background: #4cd137;
+  border-color: #4cd137;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 991px) {
+  .slide-img {
+    display: none;
+  }
+  .promo-tall {
+    min-height: 240px;
+  }
+  .slick-slide-item {
+    height: 240px;
+  }
+}

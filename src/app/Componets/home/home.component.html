@@ -1,0 +1,129 @@
+<section class="container-fluids">
+<app-section-promos></app-section-promos>
+<div class="container my-5"> 
+  <app-shop-categories></app-shop-categories>
+  </div>
+  <div class="hero-banner">
+  <div class="hero-content">
+    <small class="tag">New Product</small>
+
+    <h1 class="title">FASHIONABLE WALLETS</h1>
+
+    <h2 class="subtitle">BIG GOOD SALE FOR HER</h2>
+
+    <button class="btn btn-success mt-3">Order Now</button>
+  </div>
+</div>
+
+</section>
+<div class="tech-container container my-5">
+
+  <!-- HEADER + TABS -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="title">Technology</h5>
+
+    <div class="tabs d-flex gap-4">
+      @for(tab of tabs; track tab.key) {
+        <button class="tab-btn" 
+                [class.active]="selected === tab.key"
+                (click)="selectTab(tab.key)">
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- SLICK SLIDER -->
+  <ngx-slick-carousel class="tech-slider" [config]="productConfig">
+    @for(p of filtered(); track p.id) {
+      <div ngxSlickItem class="tech-card">
+
+        <!-- BADGE -->
+        @if(p.badgeType) {
+          <div class="prod-badge" [ngClass]="p.badgeType">
+            {{ p.badgeText }}
+          </div>
+        }
+
+        <!-- IMAGE BOX -->
+        <div class="img-box">
+          <div class="ratio-text">Image Ratio<br>1 : 1</div>
+        </div>
+
+        <!-- TITLE -->
+        <h6 class="prod-title mt-2">{{ p.title }}</h6>
+
+        <!-- PRICE -->
+        <div class="price-row">
+          <span class="price">${{ p.price }}</span>
+          @if(p.oldPrice) {
+            <span class="old-price">${{ p.oldPrice }}</span>
+          }
+        </div>
+
+        <!-- SELLER -->
+        <div class="seller">by {{ p.seller }}</div>
+
+      </div>
+    }
+  </ngx-slick-carousel>
+</div>
+<div class="container py-4  cosmetics-section">
+
+  <div *ngFor="let section of sections" class="mb-5">
+
+    <!-- Section Title -->
+    <h4 class="fw-bold mb-3">{{ section.title }}</h4>
+
+    <!-- Tabs -->
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a *ngFor="let tab of section.tabs"
+         href="javascript:void(0)"
+         class="text-success fw-semibold small">
+        {{ tab }}
+      </a>
+    </div>
+
+    <!-- Carousel -->
+    <ngx-slick-carousel class="carousel" [config]="slideConfig">
+
+      <div ngxSlickItem *ngFor="let product of section.products" class="px-2">
+        <div class="card border-0 shadow-sm p-2 position-relative">
+
+          <!-- Badge -->
+          <span *ngIf="product.badge"
+                class="badge position-absolute top-0 start-0 m-2 bg-{{product.badgeType}}">
+            {{ product.badge }}
+          </span>
+
+          <!-- Image placeholder -->
+          <div class="bg-light rounded d-flex align-items-center justify-content-center"
+               style="height:120px;">
+            <span class="text-muted">{{ product.imageRatio }}</span>
+          </div>
+
+          <!-- Product Info -->
+          <div class="mt-2">
+            <p class="fw-semibold small">{{ product.title }}</p>
+
+            <p class="fw-bold mb-0">${{ product.price }}</p>
+
+            <p *ngIf="product.oldPrice" class="text-muted text-decoration-line-through small">
+              ${{ product.oldPrice }}
+            </p>
+
+            <p class="small text-primary">
+              by {{ product.seller.replace('@','&#64;') }}
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </ngx-slick-carousel>
+  </div>
+
+</div>
+
+
+<app-footer></app-footer>

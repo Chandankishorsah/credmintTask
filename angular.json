@@ -32,6 +32,7 @@
               }
             ],
             "styles": [
+              
               "src/styles.scss"
             ],
             "scripts": []
@@ -98,5 +99,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "bdcdad9b-a15d-4bfd-8d3b-c2e1ffe03141"
   }
 }

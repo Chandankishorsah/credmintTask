@@ -1,0 +1,156 @@
+<div class="container">
+  <ngx-slick-carousel class="cat-slider" [config]="categoryConfig">
+    @for (c of categories; track $index) {
+    <div ngxSlickItem class="cat-box">
+      <div class="cat-inner" [class.active]="c.active">
+        <i class="bi" [ngClass]="c.icon"></i>
+
+        <div class="title">{{ c.title }}</div>
+      </div>
+    </div>
+    }
+  </ngx-slick-carousel>
+
+  <ngx-slick-carousel class="product-slider" [config]="productConfig">
+    @for(p of products; track $index) {
+
+    <div ngxSlickItem class="prod-box">
+      <div class="prod-card">
+        <!-- Badge -->
+        <div class="prod-badge" [ngClass]="p.badgeType">
+          {{ p.badge }}
+        </div>
+
+        <!-- Product Image -->
+        <div class="prod-img">
+          <img [src]="p.image" alt="" />
+        </div>
+
+        <!-- Title -->
+        <h6 class="prod-title">{{ p.title }}</h6>
+
+        <!-- Price -->
+        <div class="prod-price">${{ p.price }}</div>
+
+        <!-- Vendor -->
+        <small class="prod-vendor">by Co., Ltd Minnie Li</small>
+      </div>
+    </div>
+
+    }
+  </ngx-slick-carousel>
+
+  <div class="row mt-5 gx-4">
+    @for(p of promoCards; track $index) {
+    <div class="col-md-6">
+      <div class="big-promo p-5">
+        <small class="text-muted">{{ p.tag }}</small>
+        <h3 class="mt-3" [innerHTML]="p.title"></h3>
+        <button class="btn btn-success mt-4">{{ p.button }}</button>
+      </div>
+    </div>
+    }
+  </div>
+  <section class="promo-section">
+    <!-- HEADER ROW -->
+    <div class="promo-header d-flex justify-content-between align-items-center">
+      <h5 class="promo-title mb-0">Promo Product</h5>
+
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="see-all-btn" (click)="onSeeAll()">
+          See All
+        </button>
+
+        <div class="arrow-group d-flex gap-2">
+          <button type="button" class="nav-btn" (click)="slick?.slickPrev()">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" class="nav-btn" (click)="slick?.slickNext()">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDER -->
+    <ngx-slick-carousel
+      #slick="slick-carousel"
+      class="promo-slider mt-3"
+      [config]="promoSlideConfig"
+    >
+      @for (p of promoProducts; track p.id) {
+      <div ngxSlickItem class="promo-slide px-2">
+        <div class="promo-card">
+          <!-- Discount badge -->
+          <span class="discount-badge">
+            {{ p.discountLabel }}
+          </span>
+
+          <div class="promo-content">
+            <!-- LEFT: IMAGE PLACEHOLDER -->
+            <div class="promo-image">
+              <!-- agar real image hai to show hogi, warna grey ratio text -->
+              <img [src]="p.image" alt="{{ p.title }}" />
+              <span class="ratio-hint">Image Ratio<br />1 : 1</span>
+            </div>
+
+            <!-- RIGHT: DETAILS -->
+            <div class="promo-details">
+              <h6 class="product-title">
+                {{ p.title }}
+              </h6>
+
+              <!-- price row -->
+              <div class="price-row">
+                <span class="current-price">${{ p.currentPrice }}</span>
+                <span class="old-price" *ngIf="p.oldPrice">
+                  ${{ p.oldPrice }}
+                </span>
+              </div>
+
+              <!-- sold / stock -->
+              <div class="sold-stock-row">
+                <span>Sold: {{ p.sold }}</span>
+                <span>In Stock: {{ p.stock }}</span>
+              </div>
+
+              <!-- progress bar -->
+              <div class="stock-progress">
+                <div
+                  class="stock-bar"
+                  [style.width.%]="getSoldPercent(p)"
+                ></div>
+              </div>
+
+              <!-- countdown -->
+              <div class="countdown-row">
+                <div class="count-box">
+                  <span class="value">{{ p.countdown.days }}</span>
+                  <span class="label">Day</span>
+                </div>
+                <div class="count-box">
+                  <span class="value">{{ p.countdown.hours }}</span>
+                  <span class="label">Hour</span>
+                </div>
+                <div class="count-box">
+                  <span class="value">{{ p.countdown.minutes }}</span>
+                  <span class="label">Min</span>
+                </div>
+                <div class="count-box">
+                  <span class="value">{{ p.countdown.seconds }}</span>
+                  <span class="label">Sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADD TO CART BUTTON -->
+          <button type="button" class="btn add-cart-btn w-100">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+      }
+    </ngx-slick-carousel>
+  </section>
+</div>
